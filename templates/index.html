@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <title>NEXORA AI — Your Intelligent Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">N</span><span>NEXORA<span class="brand-ai">.AI</span></span></a>
+    <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+    <div class="side-label">WORKSPACE</div>
+    <div class="nav-item active">✦ <span>AI Assistant</span></div>
+    <div class="nav-item">◈ <span>Explore tools</span><span class="soon">SOON</span></div>
+    <div class="side-label history-label">RECENT CHATS</div>
+    <div id="historyList" class="history-list"><div class="history-empty">Percakapanmu akan muncul di sini.</div></div>
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">{{ (session.get('username','G')[:1] if session.get('username') else 'G')|upper }}</div>
+        <div class="profile-info"><b>{{ session.get('username','Guest') }}</b><small>{% if logged_in %}Personal workspace{% else %}Guest mode{% endif %}</small></div>
+        {% if logged_in %}<a class="logout" href="/logout" title="Keluar">↗</a>{% else %}<a class="logout" href="/login">Login</a>{% endif %}
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b>AI Assistant</b></div>
+      <div class="top-actions"><span class="status"><i></i> Systems operational</span><button class="icon-btn" id="themeBtn" title="Ganti tema">☼</button><a class="top-login" href="{% if logged_in %}/logout{% else %}/login{% endif %}">{% if logged_in %}Sign out{% else %}Sign in ↗{% endif %}</a></div>
+    </header>
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR INTELLIGENT SPACE</div>
+        <h1>Ideas start here.<br><span>Let's make them happen.</span></h1>
+        <p>Teman berpikir, berkarya, dan menemukan kemungkinan baru.<br>Mulai dengan satu pertanyaan.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Bantu saya membuat rencana belajar Python selama 30 hari."><span>⌘</span><b>Learning plan</b><small>Buat rencana belajar 30 hari</small></button>
+          <button class="suggestion" data-prompt="Buatkan ide bisnis digital yang bisa dimulai dengan modal kecil."><span>✧</span><b>Creative ideas</b><small>Temukan ide yang fresh</small></button>
+          <button class="suggestion" data-prompt="Jelaskan bagaimana cara kerja kecerdasan buatan dengan bahasa sederhana."><span>◉</span><b>Explore AI</b><small>Pelajari sesuatu yang baru</small></button>
+        </div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="composer-wrap">
+        <div class="mode-row">
+          <label class="mode-label">MODE</label>
+          <select id="modeSelect">
+            <option value="assistant">✦ Assistant</option><option value="writer">✎ Writer</option>
+            <option value="coding">⌘ Coding</option><option value="study">▤ Study tutor</option>
+            <option value="translator">文 Translator</option><option value="summary">≡ Summarizer</option>
+            <option value="ideas">✧ Idea generator</option>
+          </select>
+          <span class="secure-note">✧ AI-powered</span>
+        </div>
+        <div class="composer">
+          <textarea id="promptInput" rows="1" placeholder="Tanyakan apa saja kepada NEXORA..." maxlength="12000"></textarea>
+          <div class="composer-footer"><span id="charCount">0 / 12000</span><div><span class="enter-hint">Enter untuk kirim · Shift + Enter untuk baris baru</span><button id="sendBtn" class="send-btn" aria-label="Kirim">↑</button></div></div>
+        </div>
+        <div class="disclaimer">NEXORA AI dapat membuat kesalahan. Periksa kembali informasi penting.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>window.NEXORA_LOGGED_IN = {{ 'true' if logged_in else 'false' }};</script>
+<script src="{{ url_for('static',filename='js/app.js') }}"></script>
+</body></html>
